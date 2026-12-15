@@ -1,0 +1,12 @@
+include:
+  - project: 'stsafack/yowyob-deploy-agent'
+    ref: main
+    file: '/ci/modele-service.yml'
+
+variables:
+  SERVICE: painter-back
+  DOSSIER_DEV: /home/gi/yowpainter
+  CONTENEUR: yowpainter-backend
+  SONDE_DEV: https://painter-dev.yowyob.com/painter-api/actuator/health/readiness
+  SERVICE_COMPOSE: painter-backend
+  PUBLICATION: "au-mieux"

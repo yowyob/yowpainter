@@ -1,4 +1,4 @@
-# YowPainter backend (hexagonal, Java 17, JPA+Flyway) — painter.yowyob.com/painter-api.
+# YowPainter backend (hexagonal, Java 17, JPA+Flyway) — ${DOMAINE}/painter-api (dev : painter-dev.yowyob.com).
 # Auth/relais via kernel (client yowpainter-backend, clé cote serveur). Postgres privé. Kafka mutualisé.
 services:
   painter-backend:
@@ -20,11 +20,11 @@ services:
       SPRING_DATASOURCE_USERNAME: "yowpainter"
       SPRING_DATASOURCE_PASSWORD: "${PAINTER_DB_PASSWORD:?PAINTER_DB_PASSWORD requis dans .env}"
       # ── Kernel (client yowpainter-backend, clé dans .env) ──
-      KSM_KERNEL_BASE_URL: "https://kernel-core.yowyob.com/kernel-api"
+      KSM_KERNEL_BASE_URL: "${KERNEL_BASE_URL:?KERNEL_BASE_URL requis dans .env}"
       KSM_KERNEL_CLIENT_ID: "yowpainter-backend"
       KSM_KERNEL_API_KEY: "${PAINTER_KERNEL_API_KEY:?PAINTER_KERNEL_API_KEY requis dans .env}"
       KSM_KERNEL_TENANT_ID: "11111111-1111-1111-1111-111111111111"
-      KSM_KERNEL_JWK_SET_URI: "https://kernel-core.yowyob.com/kernel-api/.well-known/jwks.json"
+      KSM_KERNEL_JWK_SET_URI: "${KERNEL_JWK_SET_URI:?KERNEL_JWK_SET_URI requis dans .env}"
       # Compte machine du noyau (telechargement des fichiers pour les visiteurs non connectes), dans .env.
       KSM_KERNEL_SYSTEM_USER_EMAIL: "${PAINTER_SYSTEM_USER_EMAIL:-}"
       KSM_KERNEL_SYSTEM_USER_PASSWORD: "${PAINTER_SYSTEM_USER_PASSWORD:-}"
@@ -32,7 +32,7 @@ services:
       KSM_KERNEL_KAFKA_ENABLED: "false"
       KSM_KERNEL_KAFKA_BOOTSTRAP_SERVERS: "yowyob-shared-kafka:9092"
       # ── Front ──
-      FRONTEND_URL: "https://painter.yowyob.com"
+      FRONTEND_URL: "https://${DOMAINE:?}"
       APP_PAYMENT_CAMPAY_BASE_URL: "https://demo.campay.net/api"
       APP_PAYMENT_CAMPAY_TOKEN_URL: "https://demo.campay.net/api/token/"
       APP_PAYMENT_CAMPAY_COLLECT_URL: "https://demo.campay.net/api/collect/"
@@ -49,7 +49,7 @@ services:
     logging: { driver: "json-file", options: { max-size: "50m", max-file: "5" } }
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.painter-api.rule=Host(`painter.yowyob.com`) && PathPrefix(`/painter-api`)"
+      - "traefik.http.routers.painter-api.rule=Host(`${DOMAINE:?}`) && PathPrefix(`/painter-api`)"
       - "traefik.http.routers.painter-api.entrypoints=websecure"
       - "traefik.http.routers.painter-api.tls=true"
       - "traefik.http.routers.painter-api.tls.certresolver=letsencrypt"
